@@ -1,146 +1,71 @@
-# 🔐 Cipher Tool – WW2 Message Encoder
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Cifrado: César, Base64, ROT13 y Atbash, en el navegador. Una flecha salta tres letras, de la A a la D." width="100%">
+</p>
 
-Aplicación web simple para **encriptar y desencriptar mensajes**, desarrollada como herramienta para el juego **“Mensajes Secretos del Frente”**, una dinámica educativa inspirada en comunicaciones militares durante la Segunda Guerra Mundial.
+# Cifrado
 
-La aplicación permite a los jugadores **codificar órdenes militares** antes de enviarlas a través de mensajeros durante el juego.
+[![Demo en GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-lightgrey)](https://joako601.github.io/Cifrado/)
 
----
+Cifrado es una página web que codifica y decodifica mensajes con cuatro métodos clásicos, para quien
+empieza a estudiar criptografía.
 
-# 🎮 Contexto del Proyecto
+Se creó para una clase sobre mecanismos de seguridad y cifrado, como herramienta del juego "Mensajes
+Secretos del Frente", inspirado en las comunicaciones militares de la Segunda Guerra Mundial. El
+Comandante escribe y cifra una orden, el Mensajero la transporta y el Operador de radio la descifra.
 
-Este proyecto fue creado para una actividad de clase sobre **mecanismos de seguridad y cifrado**.
+**[Abrir el cifrador](https://joako601.github.io/Cifrado/)**
 
-Durante el juego:
+<p align="center">
+  <img src="docs/assets/cifrador.png" alt="El cifrador convierte ATAQUE AL NORTE en DWDTXH DO QRUWH con César y desplazamiento 3" width="420">
+</p>
 
-- El **Comandante** escribe un mensaje secreto.
-- El mensaje se **cifra usando la aplicación**.
-- El **Mensajero** transporta el mensaje.
-- El **Operador de radio** usa la app para **descifrarlo**.
+## Métodos
 
-Esto simula el funcionamiento del **cifrado simétrico en comunicaciones militares**.
+| Método | Qué hace | Clave |
+|---|---|---|
+| César | Desplaza cada letra un número de posiciones | El desplazamiento, de 0 a 25 |
+| ROT13 | César con un desplazamiento fijo de 13 | No usa |
+| Atbash | Invierte el alfabeto: A↔Z, B↔Y, C↔X | No usa |
+| Base64 | Representa los datos con otro conjunto de caracteres | No usa |
 
----
+César muestra la idea del cifrado simétrico: la misma clave sirve para cifrar y descifrar. Base64 no es
+un cifrado, sino una codificación que cualquiera puede revertir.
 
-# ✨ Características
+**Ninguno de estos métodos es seguro para uso real.** Sirven para entender los principios básicos.
 
-La aplicación incluye múltiples métodos de cifrado:
+## Inicio rápido
 
-| Método | Descripción |
-|------|------|
-| **César** | Desplaza cada letra del alfabeto un número determinado de posiciones |
-| **Base64** | Codificación estándar utilizada para representar datos |
-| **ROT13** | Variante del cifrado César con desplazamiento fijo de 13 |
-| **Atbash** | Sustitución donde A↔Z, B↔Y, C↔X |
+Solo necesitas un navegador. Usa la [versión publicada](https://joako601.github.io/Cifrado/) o descarga el
+proyecto y abre `index.html`:
 
-Funciones principales:
-
-- Encriptar texto
-- Desencriptar texto
-- Seleccionar método de cifrado
-- Copiar resultado al portapapeles
-- Interfaz minimalista y fácil de usar
-
----
-
-# 🖥️ Interfaz
-
-La aplicación incluye:
-
-- Selector de método de cifrado
-- Campo de llave para el cifrado César
-- Área de entrada de texto
-- Botones de **Encriptar** y **Desencriptar**
-- Área de resultados con botón de copiar
-
----
-
-# 📂 Estructura del proyecto
-
-```
-cipher-tool/
-│
-├── index.html
-└── README.md
+```bash
+git clone https://github.com/Joako601/Cifrado.git
+cd Cifrado
 ```
 
-Todo el proyecto está contenido en **un solo archivo HTML**, incluyendo:
+1. Elige un método. Con César, escribe también el desplazamiento.
+2. Escribe el mensaje y pulsa **Encriptar** o **Desencriptar**.
+3. Pulsa **Copiar** para llevarte el resultado.
 
-- HTML
-- CSS
-- JavaScript
+Funciona bien si `ATAQUE AL NORTE`, con César y desplazamiento 3, da `DWDTXH DO QRUWH`.
 
-Esto permite que la aplicación funcione **sin dependencias ni instalación**.
+Todo el código está en [`index.html`](index.html): HTML, CSS y JavaScript, sin frameworks. El texto se
+procesa en el navegador. La página solo descarga dos tipografías de Google Fonts.
 
----
+## Limitaciones conocidas
 
-# 🚀 Cómo usar
+- César, ROT13 y Atbash solo cambian las letras de la A a la Z. La `ñ`, las vocales con acento, los
+  números y los signos quedan igual.
+- **Copiar** no avisa si funcionó, y también copia los mensajes de error.
+- No tiene pruebas automáticas.
 
-1. Descargar o clonar el repositorio.
+## Autores
 
-```
-git clone https://github.com/usuario/cipher-tool.git
-```
+- **Joaquin Uriona**, Backend Developer Jr. Desarrolló la página.
+  [GitHub](https://github.com/Joako601) · [LinkedIn](https://www.linkedin.com/in/joaquin-uriona-3b47133ab/)
+- **Jesús Fernando Castro Hernández**. Escribió la documentación original.
+  [GitHub](https://github.com/Fernando-Castro-Hernandez)
 
-2. Abrir el archivo:
+## Licencia
 
-```
-index.html
-```
-
-3. Escribir un mensaje.
-
-4. Elegir un método de cifrado.
-
-5. Presionar:
-
-- **Encriptar**
-- **Desencriptar**
-
----
-
-# 📖 Ejemplo
-
-Mensaje original:
-
-```
-ATAQUE AL NORTE
-```
-
-Cifrado César (shift = 3):
-
-```
-DWDTXH DO QRUWH
-```
-
-El receptor puede usar la misma herramienta para **descifrar el mensaje**.
-
----
-
-# 🧠 Conceptos de seguridad demostrados
-
-Esta aplicación permite demostrar:
-
-- Cifrado simétrico
-- Sustitución de caracteres
-- Transformaciones criptográficas
-- Seguridad en transmisión de mensajes
-
-Aunque los métodos incluidos **no son seguros para uso real**, sirven para entender **los principios básicos de la criptografía**.
-
----
-
-# 🛠️ Tecnologías utilizadas
-
-- **HTML5**
-- **CSS3**
-- **JavaScript (Vanilla)**
-
-No se utilizaron frameworks ni librerías externas.
-
----
-
-# 📜 Licencia
-
-Proyecto educativo desarrollado para fines académicos.
-
-Uso libre para aprendizaje y demostraciones.
+Proyecto educativo desarrollado para fines académicos. Uso libre para aprendizaje y demostraciones.

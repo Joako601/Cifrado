@@ -1,28 +1,84 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
   <title id="t">Cifrado: César, Base64, ROT13 y Atbash en el navegador</title>
-  <desc id="d">A la izquierda, el nombre y la frase. A la derecha, las letras A, B, C y D. Una flecha salta de la A a la D: el cifrado César con desplazamiento de tres.</desc>
+  <desc id="d">Un mensajero con casco corre con una carta que dice DWDTXH, la palabra ATAQUE con cifrado César de tres posiciones.</desc>
+  <defs>
+    <clipPath id="marco"><rect width="1200" height="300" rx="24"/></clipPath>
+    <clipPath id="campo"><path d="M742 0H1200V300H664Z"/></clipPath>
+    <pattern id="trama" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="4.5" cy="4.5" r="2.5" fill="#A93F6E"/></pattern>
+  </defs>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono", "Liberation Mono", monospace; }
+    .c { animation: cifrado 6s infinite; }
+    .a { animation: claro 6s infinite; }
+    .corre { animation: trote .9s ease-in-out infinite alternate; }
+    @keyframes cifrado { 0%, 55%, 96%, 100% { opacity: 1 } 60%, 91% { opacity: 0 } }
+    @keyframes claro { 0%, 55%, 96%, 100% { opacity: 0 } 60%, 91% { opacity: 1 } }
+    @keyframes trote { from { transform: translateY(0) } to { transform: translateY(-4px) } }
+    @media (prefers-reduced-motion: reduce) { .c, .a, .corre { animation: none } }
   </style>
-  <rect width="1200" height="300" rx="24" fill="#111111"/>
 
-  <text x="64" y="130" font-size="82" font-weight="700" letter-spacing="-2" fill="#F5F5F7">Cifrado</text>
-  <text x="68" y="194" font-size="38" fill="#A1A1A6">César, Base64, ROT13 y Atbash,</text>
-  <text x="68" y="242" font-size="38" fill="#A1A1A6">en el navegador</text>
+  <g clip-path="url(#marco)">
+    <rect width="1200" height="300" fill="#111111"/>
+    <path d="M742 0H1200V300H664Z" fill="#F08DB9"/>
+    <g clip-path="url(#campo)">
+      <!-- Suelo, sombra y polvo -->
+      <path fill="#D26A99" d="M640 262C760 254 900 266 1200 256V300H640Z"/>
+      <ellipse cx="892" cy="276" rx="110" ry="11" fill="url(#trama)"/>
+      <g fill="url(#trama)"><circle cx="752" cy="244" r="22"/><circle cx="724" cy="232" r="15"/><circle cx="778" cy="254" r="13"/></g>
+      <path stroke="#FBE3EE" stroke-width="5" stroke-linecap="round" d="M724 120H776M712 152H752M734 184H782"/>
 
-  <!-- Ficha de la letra cifrada -->
-  <rect x="1040" y="140" width="96" height="96" rx="16" fill="#FF8AC4"/>
+      <g class="corre">
+      <!-- Pierna y brazo de atras -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#4B4A2C" stroke-width="28" d="M872 186L838 214L794 208"/>
+        <path stroke="#2B1D17" stroke-width="21" d="M792 206L784 228"/>
+        <path stroke="#5C5B36" stroke-width="22" d="M868 128L832 150L812 126"/>
+      </g>
+      <circle cx="810" cy="122" r="11" fill="#C98A63"/>
+      <!-- Pierna de adelante -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#66653D" stroke-width="30" d="M884 188L936 202L930 246"/>
+        <path stroke="#3A2820" stroke-width="23" d="M930 240L931 256L952 258"/>
+      </g>
+      <!-- Torso, bolsa y correa -->
+      <path fill="#7E7C4B" d="M862 108C880 98 912 102 922 116C924 144 914 176 906 200C888 206 864 202 852 194C850 162 850 128 862 108Z"/>
+      <path fill="#66653D" d="M900 104C914 106 920 110 922 116C924 144 914 176 906 200C900 202 894 203 888 203C902 172 906 138 900 104Z"/>
+      <path fill="none" stroke="#3A2820" stroke-width="6" d="M912 112L856 176"/>
+      <path fill="#8A5230" d="M828 168L868 176L862 212L822 204Z"/><path fill="#A9683F" d="M826 166L870 175L866 194L823 185Z"/><circle cx="846" cy="190" r="3.5" fill="#F3D9A0"/>
+      <!-- Bufanda -->
+      <path fill="#B02E4E" d="M886 104C862 96 836 104 812 92C818 104 812 110 804 114C834 124 866 116 890 116Z"/>
+      <path fill="#D2436A" d="M876 96C892 90 916 94 922 104C920 114 900 118 884 114C876 110 872 102 876 96Z"/>
+      <!-- Cabeza y casco -->
+      <path fill="#E0A27A" d="M884 60H930C936 68 938 74 942 80C942 84 936 84 935 86C936 96 928 102 914 102C896 102 884 92 884 76Z"/>
+      <path fill="#C98A63" d="M884 60H898C896 78 900 94 914 102C896 102 884 92 884 76Z"/>
+      <circle cx="925" cy="74" r="3.2" fill="#2B1D17"/><path fill="none" stroke="#2B1D17" stroke-width="3" stroke-linecap="round" d="M918 66L930 65M920 92C925 93 929 91 931 89"/>
+      <path fill="#66653D" d="M872 64C870 34 892 20 912 22C936 24 946 42 946 58L954 64C930 70 896 70 872 64Z"/>
+      <path fill="#8F8D58" d="M880 56C880 36 896 26 912 27C900 32 892 42 892 60C886 60 880 58 880 56Z"/>
+      <path fill="none" stroke="#3A2820" stroke-width="3.5" d="M888 66C890 84 898 96 912 101"/>
 
-  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Salto de tres letras -->
-    <path stroke="#8E8E93" d="M808 116V92A24 24 0 0 1 832 68H1064A24 24 0 0 1 1088 92V116M1068 96L1088 116L1108 96"/>
-    <!-- A: letra original -->
-    <rect x="764" y="144" width="88" height="88" rx="14" stroke="#F5F5F7"/>
-    <path stroke="#F5F5F7" d="M790 208L808 168L826 208M797 195H819"/>
-    <!-- B y C: letras que se saltan -->
-    <path stroke="#8E8E93" transform="translate(12 0)" d="M887 168V208H903A10.5 10.5 0 0 0 903 187H887M887 168H901A9.5 9.5 0 0 1 901 187"/>
-    <path stroke="#8E8E93" transform="translate(-10 0)" d="M1009 175A20 20 0 1 0 1009 201"/>
-    <!-- D: letra cifrada -->
-    <path stroke="#111111" d="M1074 168V208H1084A20 20 0 0 0 1084 168Z"/>
+      <!-- Carta con el mensaje cifrado -->
+      <g transform="rotate(-7 1046 140)">
+        <path fill="url(#trama)" d="M972 96H1144V214H972Z"/>
+        <rect x="960" y="82" width="172" height="112" rx="4" fill="#E2CFA6"/>
+        <rect x="974" y="54" width="144" height="92" rx="3" fill="#FFFDF6"/>
+        <text x="1046" y="108" text-anchor="middle" font-size="31" font-weight="700" class="m c" fill="#2B1D17">DWDTXH</text>
+        <text x="1046" y="108" text-anchor="middle" font-size="31" font-weight="700" class="m a" fill="#B02E4E" opacity="0">ATAQUE</text>
+        <path stroke="#D8CDB8" stroke-width="3" d="M990 72H1040"/>
+        <path fill="#F6E7C4" d="M960 116L1046 166L1132 116V190a4 4 0 0 1-4 4H964a4 4 0 0 1-4-4Z"/>
+        <path fill="#EBD7AC" d="M962 193L1030 156L1046 166L1062 156L1130 193Z"/>
+        <circle cx="1046" cy="166" r="14" fill="#B02E4E"/><path fill="#D2436A" d="M1035 162a12 12 0 0 1 16-8a16 16 0 0 0-16 8z"/>
+        <path fill="none" stroke="#7D1C36" stroke-width="3" stroke-linecap="round" d="M1041 170L1046 160L1051 170"/>
+      </g>
+      <!-- Brazo de adelante -->
+      <path fill="none" stroke="#66653D" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" d="M900 128L926 160L960 160"/>
+      <path fill="none" stroke="#8F8D58" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M900 126L926 157L958 157"/>
+      <path fill="#E0A27A" d="M962 146C972 142 986 144 992 150C994 154 988 156 984 156C992 158 992 164 984 165C988 169 982 173 974 172C966 172 960 168 960 160Z"/>
+      </g>
+    </g>
+
+    <text x="60" y="128" font-size="82" font-weight="800" letter-spacing="-3" fill="#F5F5F7">Cifrado</text>
+    <text x="63" y="190" font-size="34" fill="#A1A1A6">César, Base64, ROT13 y Atbash,</text>
+    <text x="63" y="236" font-size="34" fill="#A1A1A6">en el navegador</text>
   </g>
 </svg>

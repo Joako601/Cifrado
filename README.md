@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Cifrado: César, Base64, ROT13 y Atbash, en el navegador. Una flecha salta tres letras, de la A a la D." width="100%">
+  <img src="docs/assets/banner.svg" alt="Cifrado: César, Base64, ROT13 y Atbash, en el navegador. Un mensajero con casco corre con una carta que dice DWDTXH." width="100%">
 </p>
 
 # Cifrado
